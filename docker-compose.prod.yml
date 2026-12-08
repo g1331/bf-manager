@@ -11,8 +11,10 @@
 services:
   postgres:
     image: postgres:16-alpine
+    init: true
     restart: unless-stopped
-    mem_limit: 512m
+    command: ["postgres", "-c", "idle_session_timeout=600000"]
+    mem_limit: 1024m
     cpus: 0.75
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-bf}
@@ -63,6 +65,7 @@ services:
 
   backend:
     image: ghcr.io/g1331/bf-manager-backend:${IMAGE_TAG:-latest}
+    init: true
     restart: unless-stopped
     mem_limit: 512m
     cpus: 1.0
@@ -98,6 +101,7 @@ services:
 
   web:
     image: ghcr.io/g1331/bf-manager-web:${IMAGE_TAG:-latest}
+    init: true
     restart: unless-stopped
     mem_limit: 256m
     cpus: 0.5
